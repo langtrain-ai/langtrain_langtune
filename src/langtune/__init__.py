@@ -130,7 +130,7 @@ def _show_welcome_banner():
         banner_text.append("\n  🚀 ", style="")
         banner_text.append("Quick Start:\n", style="bold")
         banner_text.append("     1. langtune auth login      ", style="cyan")
-        banner_text.append("# Get key at langtrain.xyz\n", style="dim")
+        banner_text.append("# Get key at langtrain.dev\n", style="dim")
         banner_text.append("     2. langtune train --preset small --train-file data.txt\n", style="cyan")
         
         # Tips
@@ -149,10 +149,10 @@ def _show_welcome_banner():
 ╚═══════════════════════════════════════════════════════════╝
 
   📦 Version: v{__version__}
-  📚 Docs: https://langtrain.xyz
+  📚 Docs: https://langtrain.dev
 
   🚀 Quick Start:
-     1. langtune auth login                      # Get key at langtrain.xyz
+     1. langtune auth login                      # Get key at langtrain.dev
      2. langtune train --preset small --train-file data.txt
 
   💡 Tip: Set LANGTUNE_NO_BANNER=1 to disable this message

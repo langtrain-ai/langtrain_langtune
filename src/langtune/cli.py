@@ -106,7 +106,7 @@ def _check_auth():
         console.print(Panel(
             "[bold error]Authentication Required[/]\n\n"
             "This Langtrain tool requires an active session.\n"
-            "1. Get your key at: [underline primary]https://app.langtrain.xyz[/]\n"
+            "1. Get your key at: [underline primary]https://app.langtrain.dev[/]\n"
             "2. Run: [bold primary]langtune auth login[/]",
             border_style="error",
             title="🔒 Access Restricted",
@@ -540,7 +540,7 @@ def main():
     if args.command == 'auth':
         if not args.auth_command or args.auth_command == 'status': return _check_auth()
         if args.auth_command == 'login':
-             console.print(Panel("Enter your API Key from [underline primary]https://app.langtrain.xyz[/]", title="🔐 Login", border_style="secondary"))
+             console.print(Panel("Enter your API Key from [underline primary]https://app.langtrain.dev[/]", title="🔐 Login", border_style="secondary"))
              return 0 if interactive_login() else 1
         if args.auth_command == 'logout':
             logout()

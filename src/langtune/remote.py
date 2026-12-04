@@ -25,7 +25,7 @@ class RemoteTrainer:
     4. Polls for status
     """
     
-    API_URL = os.environ.get("LANGTUNE_API_URL", "https://api.langtrain.xyz")
+    API_URL = os.environ.get("LANGTUNE_API_URL", "https://api.langtrain.dev")
     
     def __init__(self, config: Config):
         self.config = config
