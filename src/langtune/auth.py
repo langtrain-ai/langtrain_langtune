@@ -201,7 +201,7 @@ def verify_api_key(api_key: str, force_refresh: bool = False) -> Dict[str, Any]:
         elif response.status_code == 403:
             raise UsageLimitError(
                 "API key is valid but access is denied. Your subscription may have expired.\n"
-                "Manage your subscription at: https://billing.langtrain.dev"
+                "Manage your subscription at: https://billing.langtrain.xyz"
             )
         else:
             raise AuthenticationError(
@@ -269,13 +269,13 @@ def check_usage(api_key: str) -> Dict[str, Any]:
     if tokens_used >= tokens_limit:
         raise UsageLimitError(
             f"Token limit exceeded ({tokens_used:,}/{tokens_limit:,}).\n"
-            "Upgrade your plan at: https://billing.langtrain.dev"
+            "Upgrade your plan at: https://billing.langtrain.xyz"
         )
     
     if requests_used >= requests_limit:
         raise UsageLimitError(
             f"Request limit exceeded ({requests_used:,}/{requests_limit:,}).\n"
-            "Upgrade your plan at: https://billing.langtrain.dev"
+            "Upgrade your plan at: https://billing.langtrain.xyz"
         )
     
     return {
@@ -401,12 +401,12 @@ def print_usage_info():
             console.print(f"[dim]Plan:[/] [bold]{usage['plan'].title()}[/]")
             console.print(table)
             console.print()
-            console.print("[dim]Manage your plan at:[/] [blue underline]https://billing.langtrain.dev[/]\n")
+            console.print("[dim]Manage your plan at:[/] [blue underline]https://billing.langtrain.xyz[/]\n")
         else:
             print(f"\nPlan: {usage['plan'].title()}")
             print(f"Tokens: {usage['tokens_used']:,} / {usage['tokens_limit']:,}")
             print(f"Requests: {usage['requests_used']:,} / {usage['requests_limit']:,}")
-            print(f"\nManage your plan at: https://billing.langtrain.dev\n")
+            print(f"\nManage your plan at: https://billing.langtrain.xyz\n")
     
     except (AuthenticationError, UsageLimitError) as e:
         if RICH_AVAILABLE:
