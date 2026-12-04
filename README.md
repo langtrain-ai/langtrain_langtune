@@ -29,7 +29,7 @@
   <a href="#quick-start">Quick Start</a> •
   <a href="#features">Features</a> •
   <a href="#why-langtune">Why Langtune</a> •
-  <a href="https://langtrain.xyz/docs">Docs</a>
+  <a href="https://langtrain.dev/docs">Docs</a>
 </p>
 
 </div>
@@ -184,14 +184,14 @@ trainer.export("hf")    # HuggingFace format
 <p align="center">
   <a href="https://discord.gg/langtrain">Discord</a> •
   <a href="https://twitter.com/langtrainai">Twitter</a> •
-  <a href="https://langtrain.xyz">Website</a>
+  <a href="https://langtrain.dev">Website</a>
 </p>
 
 ---
 
 <div align="center">
 
-**Built with ❤️ by [Langtrain AI](https://langtrain.xyz)**
+**Built with ❤️ by [Langtrain AI](https://langtrain.dev)**
 
 *Making LLM fine-tuning accessible to everyone.*
 

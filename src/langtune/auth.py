@@ -1,7 +1,7 @@
 """
 auth.py: API Key authentication and usage tracking for Langtune
 
-Users must obtain an API key from https://langtrain.xyz to use this package.
+Users must obtain an API key from https://langtrain.dev to use this package.
 """
 
 import os
@@ -34,7 +34,7 @@ except ImportError:
 
 # API configuration
 # Allow overriding for local development (e.g. http://localhost:3000)
-API_BASE_URL = os.environ.get("LANGTRAIN_API_URL", "https://api.langtrain.xyz")
+API_BASE_URL = os.environ.get("LANGTRAIN_API_URL", "https://api.langtrain.dev")
 AUTH_ENDPOINT = f"{API_BASE_URL}/api/v1/auth/api-keys/validate"
 USAGE_ENDPOINT = f"{API_BASE_URL}/api/v1/usage"
 
@@ -178,7 +178,7 @@ def verify_api_key(api_key: str, force_refresh: bool = False) -> Dict[str, Any]:
         else:
             raise AuthenticationError(
                 "Invalid API key format. Keys start with 'sk-lt-'.\n"
-                "Get your API key at: https://app.langtrain.xyz"
+                "Get your API key at: https://app.langtrain.dev"
             )
     
     # Make API call to verify key
@@ -196,7 +196,7 @@ def verify_api_key(api_key: str, force_refresh: bool = False) -> Dict[str, Any]:
             return user_data
         elif response.status_code == 401:
             raise AuthenticationError(
-                "Invalid API key. Please check your key at: https://app.langtrain.xyz"
+                "Invalid API key. Please check your key at: https://app.langtrain.dev"
             )
         elif response.status_code == 403:
             raise UsageLimitError(
@@ -319,7 +319,7 @@ def _print_auth_required():
         text.append("\n🔐 ", style="")
         text.append("API Key Required\n\n", style="bold red")
         text.append("Langtune requires an API key to run. Get your free key at:\n", style="")
-        text.append("https://app.langtrain.xyz\n\n", style="blue underline")
+        text.append("https://app.langtrain.dev\n\n", style="blue underline")
         text.append("Once you have your key, authenticate using:\n\n", style="")
         text.append("  langtune auth login\n\n", style="cyan")
         text.append("Or set the environment variable:\n\n", style="")
@@ -332,7 +332,7 @@ def _print_auth_required():
 🔐 API Key Required
 
 Langtune requires an API key to run. Get your free key at:
-https://app.langtrain.xyz
+https://app.langtrain.dev
 
 Once you have your key, authenticate using:
 
@@ -419,11 +419,11 @@ def interactive_login():
     """Interactive login flow."""
     if RICH_AVAILABLE:
         console.print("\n[bold cyan]🔐 Langtune Authentication[/]\n")
-        console.print("Get your API key at: [blue underline]https://app.langtrain.xyz[/]\n")
+        console.print("Get your API key at: [blue underline]https://app.langtrain.dev[/]\n")
         api_key = console.input("[bold]Enter your API key:[/] ")
     else:
         print("\n🔐 Langtune Authentication\n")
-        print("Get your API key at: https://app.langtrain.xyz\n")
+        print("Get your API key at: https://app.langtrain.dev\n")
         api_key = input("Enter your API key: ")
     
     api_key = api_key.strip()

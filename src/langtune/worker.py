@@ -18,7 +18,7 @@ class Worker:
     Designed to run in ephemeral environments like Google Colab.
     """
     
-    API_URL = os.environ.get("LANGTUNE_API_URL", "https://api.langtrain.xyz")
+    API_URL = os.environ.get("LANGTUNE_API_URL", "https://api.langtrain.dev")
     
     def __init__(self, token: str = None):
         self.api_key = token or get_api_key()
