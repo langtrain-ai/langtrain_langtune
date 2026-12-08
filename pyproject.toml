@@ -79,9 +79,9 @@ all = [
 [project.urls]
 Homepage = "https://www.langtrain.dev/langtune"
 Documentation = "https://www.langtrain.dev/docs/langtune/lora"
-Repository = "https://github.com/langtrain-ai/langtrain_langtune"
-Changelog = "https://github.com/langtrain-ai/langtrain_langtune/blob/main/CHANGELOG.md"
-"Bug Tracker" = "https://github.com/langtrain-ai/langtrain_langtune/issues"
+Repository = "https://github.com/langtrain-dev/langtrain_langtune"
+Changelog = "https://github.com/langtrain-dev/langtrain_langtune/blob/main/CHANGELOG.md"
+"Bug Tracker" = "https://github.com/langtrain-dev/langtrain_langtune/issues"
 
 [project.scripts]
 langtune = "langtune.cli:main"
