@@ -77,8 +77,8 @@ all = [
 ]
 
 [project.urls]
-Homepage = "https://github.com/langtrain-ai/langtrain_langtune"
-Documentation = "https://github.com/langtrain-ai/langtrain_langtune/tree/main/docs"
+Homepage = "https://www.langtrain.dev/langtune"
+Documentation = "https://www.langtrain.dev/docs/langtune/lora"
 Repository = "https://github.com/langtrain-ai/langtrain_langtune"
 Changelog = "https://github.com/langtrain-ai/langtrain_langtune/blob/main/CHANGELOG.md"
 "Bug Tracker" = "https://github.com/langtrain-ai/langtrain_langtune/issues"
