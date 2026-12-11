@@ -321,9 +321,9 @@ def _print_auth_required():
         text.append("Langtune requires an API key to run. Get your free key at:\n", style="")
         text.append("https://app.langtrain.dev\n\n", style="blue underline")
         text.append("Once you have your key, authenticate using:\n\n", style="")
-        text.append("  langtune auth login\n\n", style="cyan")
+        text.append("  langtune auth login\n\n", style="#86bdf0")
         text.append("Or set the environment variable:\n\n", style="")
-        text.append(f"  export {API_KEY_ENV}=lt_your_api_key_here\n", style="cyan")
+        text.append(f"  export {API_KEY_ENV}=lt_your_api_key_here\n", style="#86bdf0")
         
         panel = Panel(text, title="[bold]Authentication Required[/]", border_style="red", box=box.ROUNDED)
         console.print(panel)
@@ -378,8 +378,8 @@ def print_usage_info():
         if RICH_AVAILABLE:
             from rich.table import Table
             
-            table = Table(title="Langtune Usage", box=box.ROUNDED, title_style="bold cyan")
-            table.add_column("Metric", style="cyan", no_wrap=True)
+            table = Table(title="Langtune Usage", box=box.ROUNDED, title_style="bold #86bdf0")
+            table.add_column("Metric", style="#86bdf0", no_wrap=True)
             table.add_column("Used", style="white", justify="right")
             table.add_column("Limit", style="white", justify="right")
             table.add_column("Remaining", style="green", justify="right")
@@ -418,7 +418,7 @@ def print_usage_info():
 def interactive_login():
     """Interactive login flow."""
     if RICH_AVAILABLE:
-        console.print("\n[bold cyan]🔐 Langtune Authentication[/]\n")
+        console.print("\n[bold #86bdf0]🔐 Langtune Authentication[/]\n")
         console.print("Get your API key at: [blue underline]https://app.langtrain.dev[/]\n")
         api_key = console.input("[bold]Enter your API key:[/] ")
     else:
@@ -442,7 +442,7 @@ def interactive_login():
         if RICH_AVAILABLE:
             console.print(f"\n[bold green]✓ Authentication successful![/]")
             print_usage_info()
-            console.print(f"\n[dim]You're ready to use Langtune. Run[/] [cyan]langtune info[/] [dim]to get started.[/]\n")
+            console.print(f"\n[dim]You're ready to use Langtune. Run[/] [#86bdf0]langtune info[/] [dim]to get started.[/]\n")
         else:
             print(f"\n✓ Authentication successful!")
             print_usage_info()

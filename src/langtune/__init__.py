@@ -110,7 +110,7 @@ def _show_welcome_banner():
         banner_text.append("╔═══════════════════════════════════════════════════════════╗\n", style="cyan bold")
         banner_text.append("║", style="cyan bold")
         banner_text.append("                        ", style="")
-        banner_text.append("LANGTUNE", style="bold magenta")
+        banner_text.append("LANGTUNE", style="bold #ff8a3d")
         banner_text.append("                         ", style="")
         banner_text.append("║\n", style="cyan bold")
         banner_text.append("║", style="cyan bold")
@@ -121,7 +121,7 @@ def _show_welcome_banner():
         # Info section
         banner_text.append("\n")
         banner_text.append("  📦 Version: ", style="dim")
-        banner_text.append(f"v{__version__}\n", style="cyan")
+        banner_text.append(f"v{__version__}\n", style="#86bdf0")
         banner_text.append(f"  🖥️  {gpu_info}\n", style=gpu_style)
         banner_text.append("  📚 Docs: ", style="dim")
         banner_text.append("https://github.com/langtrain-dev/langtrain_langtune\n", style="blue underline")
@@ -129,9 +129,9 @@ def _show_welcome_banner():
         # Quick start
         banner_text.append("\n  🚀 ", style="")
         banner_text.append("Quick Start:\n", style="bold")
-        banner_text.append("     1. langtune auth login      ", style="cyan")
+        banner_text.append("     1. langtune auth login      ", style="#86bdf0")
         banner_text.append("# Get key at langtrain.dev\n", style="dim")
-        banner_text.append("     2. langtune train --preset small --train-file data.txt\n", style="cyan")
+        banner_text.append("     2. langtune train --preset small --train-file data.txt\n", style="#86bdf0")
         
         # Tips
         banner_text.append("\n  💡 ", style="")

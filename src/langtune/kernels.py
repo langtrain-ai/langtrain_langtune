@@ -320,7 +320,7 @@ def print_kernel_status():
         from rich.console import Console
         from rich.table import Table
         console = Console()
-        t = Table(title="Langtune Kernel Stack", show_header=True, header_style="bold magenta")
+        t = Table(title="Langtune Kernel Stack", show_header=True, header_style="bold #ff8a3d")
         t.add_column("Kernel")
         t.add_column("Status")
         t.add_column("Speedup", style="dim")

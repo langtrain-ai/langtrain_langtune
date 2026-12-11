@@ -152,7 +152,7 @@ class ProgressTracker:
             self.progress.update(self.task, description=description)
 
 
-def print_banner(text: str, style: str = "cyan"):
+def print_banner(text: str, style: str = "#86bdf0"):
     """Print a styled banner."""
     if RICH_AVAILABLE:
         console = Console()
@@ -171,7 +171,7 @@ def print_metrics(metrics: dict, title: str = "Metrics"):
         from rich.table import Table
         console = Console()
         table = Table(title=title)
-        table.add_column("Metric", style="cyan")
+        table.add_column("Metric", style="#86bdf0")
         table.add_column("Value", style="green")
         for k, v in metrics.items():
             table.add_row(k, f"{v:.4f}" if isinstance(v, float) else str(v))
