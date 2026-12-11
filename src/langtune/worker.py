@@ -52,7 +52,7 @@ class Worker:
 
     def _process_job(self, job):
         """Execute a training job."""
-        console.print(f"\n[bold cyan]Received Job: {job['id']}[/]")
+        console.print(f"\n[bold #86bdf0]Received Job: {job['id']}[/]")
         
         # 1. Download Bundle
         # self._download_bundle(job['bundle_url'])

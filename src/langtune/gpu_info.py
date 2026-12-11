@@ -314,7 +314,7 @@ def _print_terminal(info: GPUInfo) -> None:
     GREEN  = "\033[92m"
     YELLOW = "\033[93m"
     CYAN   = "\033[96m"
-    LIME   = "\033[38;2;204;255;0m"    # #ccff00 — Langtrain accent
+    LIME   = "\033[38;2;255;138;61m"    # #ff8a3d — Langtrain accent
 
     def tick(ok: bool) -> str:
         return f"{GREEN}✓{RESET}" if ok else f"{YELLOW}✗{RESET}"
@@ -362,59 +362,59 @@ def _print_jupyter(info: GPUInfo) -> None:
         return
 
     def badge(ok: bool, label: str, detail: str = "") -> str:
-        color = "#22c55e" if ok else "#6b7280"
+        color = "#8fe3c8" if ok else "#a1a5a4"
         icon = "✓" if ok else "✗"
-        detail_html = f" <span style='color:#94a3b8;font-size:12px'>{detail}</span>" if detail else ""
+        detail_html = f" <span style='color:#bec0c0;font-size:12px'>{detail}</span>" if detail else ""
         return (
             f"<span style='display:inline-flex;align-items:center;gap:6px;margin:3px 0'>"
             f"<span style='color:{color};font-weight:900'>{icon}</span>"
-            f"<span style='color:#e2e8f0;font-size:14px'>{label}</span>"
+            f"<span style='color:#e2e3e3;font-size:14px'>{label}</span>"
             f"{detail_html}"
             f"</span>"
         )
 
     accel_ok = not info.is_cpu_only
-    accel_color = "#ccff00" if accel_ok else "#fbbf24"
+    accel_color = "#8fe3c8" if accel_ok else "#f6bd4a"
 
     fa2_hint = ""
     if not info.flash_attn_available and info.has_cuda and info.supports_flash_attention_2:
         fa2_hint = (
-            "<div style='margin-top:12px;padding:8px 12px;background:#1e293b;"
-            "border-left:3px solid #fbbf24;border-radius:6px;font-size:12px;color:#fbbf24'>"
+            "<div style='margin-top:12px;padding:8px 12px;background:#1b1f1e;"
+            "border-left:3px solid #f6bd4a;border-radius:6px;font-size:12px;color:#f6bd4a'>"
             "💡 Install flash-attn for 2–4× faster attention: "
-            "<code style='background:#0f172a;padding:2px 6px;border-radius:4px'>"
+            "<code style='background:#050606;padding:2px 6px;border-radius:4px'>"
             "pip install flash-attn --no-build-isolation</code>"
             "</div>"
         )
 
     html = f"""
-<div style="font-family:'JetBrains Mono',monospace;background:#050505;border:1px solid rgba(204,255,0,0.2);
+<div style="font-family:'JetBrains Mono',monospace;background:#080909;border:1px solid #444a48;
             border-radius:16px;padding:24px 28px;margin:12px 0;max-width:680px">
-  <div style="color:#ccff00;font-size:22px;font-weight:900;letter-spacing:-0.5px;margin-bottom:4px">
+  <div style="color:#ff8a3d;font-size:22px;font-weight:900;letter-spacing:-0.5px;margin-bottom:4px">
     langtune
   </div>
-  <div style="color:#475569;font-size:12px;margin-bottom:20px">
+  <div style="color:#a7aaa9;font-size:12px;margin-bottom:20px">
     Efficient LoRA Fine-Tuning · Unsloth-compatible API
   </div>
 
   <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px">
     <div>
-      <div style="color:#64748b;font-size:11px;font-weight:700;letter-spacing:0.1em;margin-bottom:10px">HARDWARE</div>
+      <div style="color:#a7aaa9;font-size:11px;font-weight:700;letter-spacing:0.1em;margin-bottom:10px">HARDWARE</div>
       <div style="color:{accel_color};font-weight:700;font-size:13px">{_accel_label(info)}</div>
     </div>
     <div>
-      <div style="color:#64748b;font-size:11px;font-weight:700;letter-spacing:0.1em;margin-bottom:10px">RECOMMENDED</div>
-      <div style="color:#94a3b8;font-size:12px;line-height:1.8">
-        dtype: <span style="color:#ccff00">{info.recommended_dtype}</span><br>
-        attention: <span style="color:#ccff00">{info.recommended_attn}</span><br>
-        4-bit: <span style="color:#ccff00">{info.recommended_load_in_4bit}</span><br>
-        max_seq_len: <span style="color:#ccff00">{info.recommended_max_seq_length}</span>
+      <div style="color:#a7aaa9;font-size:11px;font-weight:700;letter-spacing:0.1em;margin-bottom:10px">RECOMMENDED</div>
+      <div style="color:#bec0c0;font-size:12px;line-height:1.8">
+        dtype: <span style="color:#ff8a3d">{info.recommended_dtype}</span><br>
+        attention: <span style="color:#ff8a3d">{info.recommended_attn}</span><br>
+        4-bit: <span style="color:#ff8a3d">{info.recommended_load_in_4bit}</span><br>
+        max_seq_len: <span style="color:#ff8a3d">{info.recommended_max_seq_length}</span>
       </div>
     </div>
   </div>
 
   <div style="border-top:1px solid rgba(255,255,255,0.06);margin:16px 0 14px"></div>
-  <div style="color:#64748b;font-size:11px;font-weight:700;letter-spacing:0.1em;margin-bottom:10px">KERNEL STACK</div>
+  <div style="color:#a7aaa9;font-size:11px;font-weight:700;letter-spacing:0.1em;margin-bottom:10px">KERNEL STACK</div>
   <div style="display:grid;grid-template-columns:1fr 1fr;gap:4px 24px;font-size:13px">
     {badge(info.flash_attn_available, "FlashAttention 2", "2–4× attention")}
     {badge(info.bitsandbytes_available, "BitsAndBytes 4-bit", "26× less VRAM")}
